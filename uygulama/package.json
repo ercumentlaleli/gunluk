@@ -1,0 +1,8 @@
+{
+  "name": "gunluk",
+  "productName": "Günlük",
+  "version": "1.0.0",
+  "description": "Şifreli, tamamen yerel günlük",
+  "main": "main.js",
+  "private": true
+}

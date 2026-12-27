@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; form-action 'none'; base-uri 'none'">
+<title>Günlük</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<main id="giris" hidden>
+  <form id="girisForm">
+    <h1>Günlük</h1>
+    <p id="girisAciklama"></p>
+    <label>Şifre
+      <input id="sifre" type="password" autocomplete="off" required>
+    </label>
+    <label id="tekrarAlani">Şifre (tekrar)
+      <input id="sifreTekrar" type="password" autocomplete="off">
+    </label>
+    <p id="girisUyari" class="uyari">Bu şifreyi unutursan yazıların hiçbir şekilde kurtarılamaz. Güvenli bir yere not et.</p>
+    <p id="girisHata" class="hata" role="alert"></p>
+    <button id="girisDugme" class="ana" type="submit"></button>
+    <button id="yedektenYukle" class="sade" type="button">Yedeğim var, onu yükle</button>
+  </form>
+</main>
+
+<div id="uygulama" hidden>
+  <aside>
+    <section aria-label="Takvim">
+      <header class="takvimBaslik">
+        <button id="oncekiAy" class="ok" aria-label="Önceki ay" title="Önceki ay">‹</button>
+        <h2 id="ayAdi" aria-live="polite"></h2>
+        <button id="sonrakiAy" class="ok" aria-label="Sonraki ay" title="Sonraki ay">›</button>
+      </header>
+      <div id="haftaGunleri" aria-hidden="true"></div>
+      <div id="gunIzgara"></div>
+      <button id="bugunDugme" class="sade">Bugüne git</button>
+    </section>
+    <section class="arama" aria-label="Arama">
+      <input id="arama" type="search" placeholder="Günlükte ara" aria-label="Günlükte ara" autocomplete="off" spellcheck="false">
+      <p id="aramaDurum" role="status"></p>
+      <ol id="sonuclar"></ol>
+    </section>
+    <footer>
+      <button id="kilitleDugme" class="sade">Kilitle</button>
+      <button id="yedekleDugme" class="sade">Yedekle</button>
+      <button id="sifreDugme" class="sade">Şifreyi değiştir</button>
+    </footer>
+  </aside>
+  <article>
+    <header class="sayfaBaslik">
+      <div>
+        <h1 id="tarih"></h1>
+        <p id="haftaGunu"></p>
+      </div>
+      <p id="kayitDurumu" role="status"></p>
+    </header>
+    <p id="bildirim" class="hata" role="alert" hidden></p>
+    <textarea id="yazi" aria-label="Bugünün yazısı" placeholder="Bugün neler oldu?"></textarea>
+    <div id="okuma" tabindex="0"></div>
+  </article>
+</div>
+
+<dialog id="sifrePenceresi">
+  <form id="sifreForm" method="dialog">
+    <h2>Şifreyi değiştir</h2>
+    <label>Şu anki şifre <input id="eskiSifre" type="password" autocomplete="off" required></label>
+    <label>Yeni şifre <input id="yeniSifre" type="password" autocomplete="off" required></label>
+    <label>Yeni şifre (tekrar) <input id="yeniSifreTekrar" type="password" autocomplete="off" required></label>
+    <p class="uyari">Eski yedekler eski şifreyle açılmaya devam eder.</p>
+    <p id="sifreHata" class="hata" role="alert"></p>
+    <div class="dugmeler">
+      <button id="sifreVazgec" class="sade" type="button">Vazgeç</button>
+      <button id="sifreKaydet" class="ana" type="submit">Şifreyi değiştir</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="arayuz.js"></script>
+</body>
+</html>
